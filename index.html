@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تدريبات تفاعلية في النحو - الممنوع من الصرف</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 650px;
+            width: 100%;
+            padding: 30px;
+        }
+        h1 {
+            color: #1a5f7a;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+        p.subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+        }
+        .question-box {
+            margin-bottom: 20px;
+        }
+        .question-text {
+            font-size: 19px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        button.option-btn {
+            background-color: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            padding: 12px 15px;
+            font-size: 17px;
+            text-align: right;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        button.option-btn:hover:not(:disabled) {
+            background-color: #e9ecef;
+            border-color: #1a5f7a;
+        }
+        button.option-btn.correct {
+            background-color: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+            font-weight: bold;
+        }
+        button.option-btn.wrong {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        .explanation {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            background-color: #e8f4f8;
+            color: #0c5460;
+            display: none;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+        button.next-btn, button.restart-btn {
+            background-color: #1a5f7a;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        button.next-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        .score-board {
+            text-align: center;
+            display: none;
+        }
+        .score-board h2 {
+            color: #1a5f7a;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>تدريبات تفاعلية في النحو</h1>
+    <p class="subtitle">درس: الممنوع من الصرف | إعداد: أ. مصعب النجار</p>
+
+    <div id="quiz-area">
+        <div class="question-box">
+            <div class="question-text" id="question">جاري تحميل السؤال...</div>
+            <div class="options" id="options"></div>
+            <div class="explanation" id="explanation"></div>
+        </div>
+        <div class="controls">
+            <span id="progress">السؤال 1 من 3</span>
+            <button class="next-btn" id="next-btn" onclick="nextQuestion()" disabled>السؤال التالي</button>
+        </div>
+    </div>
+
+    <div class="score-board" id="score-board">
+        <h2>أحسنت! انتهى التدريب</h2>
+        <p id="final-score" style="font-size: 20px; font-weight: bold;"></p>
+        <button class="restart-btn" onclick="restartQuiz()">إعادة التدريب</button>
+    </div>
+</div>
+
+<script>
+    // يمكنك تعديل الأسئلة أو إضافة أسئلة جديدة هنا بسهولة
+    const questions = [
+        {
+            question: "١. أيُّ الكلمات الآتية ممنوعة من الصرف لعلة واحدة؟",
+            options: ["إبراهيم", "مصابيح", "عمر", "أحمد"],
+            correct: 1,
+            explanation: "كلمة (مصابيح) ممنوعة من الصرف لعلة واحدة؛ لأنها على صيغة منتهى الجموع."
+        },
+        {
+            question: "٢. ما علامة جرّ كلمة (مساجد) في جملة: (صلّيتُ في مساجدَ أثريةٍ)؟",
+            options: ["الكسرة الظاهرة", "الفتحة نيابة عن الكسرة", "الياء", "الكسرة المقدرة"],
+            correct: 1,
+            explanation: "تُجرّ بالفتحة نيابة عن الكسرة؛ لأنها ممنوعة من الصرف وغير مقترنة بـ (ال) وغير مضافة."
+        },
+        {
+            question: "٣. الجملة التي صُرفت فيها الكلمة الممنوعة من الصرف هي:",
+            options: ["مررتُ بحدائقَ جميلةٍ", "تنزّهتُ في الحدائقِ العامةِ", "زرتُ حدائقَ واسعةً", "في المدينةِ حدائقُ كثيرةٌ"],
+            correct: 1,
+            explanation: "كلمة (الحدائقِ) صُرفت وجُرّت بالكسرة الظاهرة؛ لأنها عُرّفت بـ (ال)."
+        }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    function loadQuestion() {
+        const q = questions[currentQuestion];
+        document.getElementById("question").innerText = q.question;
+        document.getElementById("progress").innerText = `السؤال ${currentQuestion + 1} من ${questions.length}`;
+        
+        const optionsDiv = document.getElementById("options");
+        optionsDiv.innerHTML = "";
+        
+        q.options.forEach((opt, index) => {
+            const btn = document.createElement("button");
+            btn.className = "option-btn";
+            btn.innerText = opt;
+            btn.onclick = () => checkAnswer(index, btn);
+            optionsDiv.appendChild(btn);
+        });
+
+        document.getElementById("explanation").style.display = "none";
+        document.getElementById("next-btn").disabled = true;
+    }
+
+    function checkAnswer(selectedIndex, btnElement) {
+        const q = questions[currentQuestion];
+        const allButtons = document.querySelectorAll(".option-btn");
+        
+        allButtons.forEach(btn => btn.disabled = true);
+
+        if (selectedIndex === q.correct) {
+            btnElement.classList.add("correct");
+            score++;
+        } else {
+            btnElement.classList.add("wrong");
+            allButtons[q.correct].classList.add("correct");
+        }
+
+        const expDiv = document.getElementById("explanation");
+        expDiv.innerText = "التعليل النحوي: " + q.explanation;
+        expDiv.style.display = "block";
+        document.getElementById("next-btn").disabled = false;
+    }
+
+    function nextQuestion() {
+        currentQuestion++;
+        if (currentQuestion < questions.length) {
+            loadQuestion();
+        } else {
+            showScore();
+        }
+    }
+
+    function showScore() {
+        document.getElementById("quiz-area").style.display = "none";
+        document.getElementById("score-board").style.display = "block";
+        document.getElementById("final-score").innerText = `نتيجتك: ${score} من ${questions.length}`;
+    }
+
+    function restartQuiz() {
+        currentQuestion = 0;
+        score = 0;
+        document.getElementById("score-board").style.display = "none";
+        document.getElementById("quiz-area").style.display = "block";
+        loadQuestion();
+    }
+
+    loadQuestion();
+</script>
+
+</body>
+</html>
