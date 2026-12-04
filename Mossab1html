@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تدريبات تفاعلية في النحو - الممنوع من الصرف</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            /* خلفية متدرجة جذابة بنقش هندسي خفيف */
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            min-height: 100vh;
+            color: #1e293b;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+            max-width: 700px;
+            width: 100%;
+            padding: 35px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 15px;
+        }
+        h1 {
+            color: #0f4c81;
+            margin: 0 0 8px 0;
+            font-size: 26px;
+            font-weight: 800;
+        }
+        p.subtitle {
+            color: #64748b;
+            margin: 0;
+            font-size: 16px;
+            font-weight: 500;
+        }
+        /* شريط التقدم */
+        .progress-container {
+            width: 100%;
+            background-color: #e2e8f0;
+            border-radius: 10px;
+            height: 8px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #0ea5e9, #0f4c81);
+            width: 10%;
+            transition: width 0.4s ease;
+        }
+        .question-box {
+            margin-bottom: 20px;
+        }
+        .question-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        button.option-btn {
+            background-color: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 14px 18px;
+            font-size: 18px;
+            font-weight: 500;
+            color: #334155;
+            text-align: right;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-family: inherit;
+        }
+        button.option-btn:hover:not(:disabled) {
+            background-color: #f0f9ff;
+            border-color: #0284c7;
+            transform: translateX(-4px);
+        }
+        button.option-btn.correct {
+            background-color: #dcfce7;
+            border-color: #16a34a;
+            color: #14532d;
+            font-weight: 700;
+        }
+        button.option-btn.wrong {
+            background-color: #fee2e2;
+            border-color: #dc2626;
+            color: #7f1d1d;
+        }
+        .explanation {
+            margin-top: 18px;
+            padding: 15px;
+            border-radius: 12px;
+            background-color: #f0f9ff;
+            border-right: 5px solid #0284c7;
+            color: #0c4a6e;
+            display: none;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 18px;
+        }
+        #progress {
+            font-weight: 700;
+            color: #475569;
+        }
+        button.next-btn, button.restart-btn {
+            background: linear-gradient(135deg, #0284c7, #0f4c81);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+            transition: transform 0.2s;
+        }
+        button.next-btn:hover:not(:disabled), button.restart-btn:hover {
+            transform: translateY(-2px);
+        }
+        button.next-btn:disabled {
+            background: #cbd5e1;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+        .score-board {
+            text-align: center;
+            display: none;
+            padding: 20px 0;
+        }
+        .score-board h2 {
+            color: #0f4c81;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .score-circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0284c7, #0f4c81);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 20px auto;
+            font-size: 28px;
+            font-weight: 800;
+            box-shadow: 0 10px 25px rgba(15, 76, 129, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>تدريبات تفاعلية في النحو</h1>
+        <p class="subtitle">درس: الممنوع من الصرف | إعداد: أ. مصعب النجار</p>
+    </div>
+
+    <div id="quiz-area">
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <div class="question-box">
+            <div class="question-text" id="question">جاري تحميل السؤال...</div>
+            <div class="options" id="options"></div>
+            <div class="explanation" id="explanation"></div>
+        </div>
+        <div class="controls">
+            <span id="progress">السؤال 1 من 10</span>
+            <button class="next-btn" id="next-btn" onclick="nextQuestion()" disabled>السؤال التالي ⬅</button>
+        </div>
+    </div>
+
+    <div class="score-board" id="score-board">
+        <h2>أحسنت! أتممت التدريب بنجاح</h2>
+        <div class="score-circle" id="final-score"></div>
+        <p id="feedback-msg" style="font-size: 18px; color: #475569; margin-bottom: 25px;"></p>
+        <button class="restart-btn" onclick="restartQuiz()">إعادة التدريب من جديد</button>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            question: "١. أيُّ الكلمات الآتية ممنوعة من الصرف لعلة واحدة؟",
+            options: ["إبراهيم", "مصابيح", "عمر", "أحمد"],
+            correct: 1,
+            explanation: "كلمة (مصابيح) ممنوعة من الصرف لعلة واحدة؛ لأنها على صيغة منتهى الجموع."
+        },
+        {
+            question: "٢. ما علامة جرّ كلمة (مساجد) في جملة: (صلّيتُ في مساجدَ أثريةٍ)؟",
+            options: ["الكسرة الظاهرة", "الفتحة نيابة عن الكسرة", "الياء", "الكسرة المقدرة"],
+            correct: 1,
+            explanation: "تُجرّ بالفتحة نيابة عن الكسرة؛ لأنها ممنوعة من الصرف وغير مقترنة بـ (ال) وغير مضافة."
+        },
+        {
+            question: "٣. الجملة التي صُرفت فيها الكلمة الممنوعة من الصرف هي:",
+            options: ["مررتُ بحدائقَ جميلةٍ", "تنزّهتُ في الحدائقِ العامةِ", "زرتُ حدائقَ واسعةً", "في المدينةِ حدائقُ كثيرةٌ"],
+            correct: 1,
+            explanation: "كلمة (الحدائقِ) صُرفت وجُرّت بالكسرة الظاهرة؛ لأنها عُرّفت بـ (ال)."
+        },
+        {
+            question: "٤. ما سبب منع كلمة (عثمان) من الصرف؟",
+            options: ["العلمية ووزن الفعل", "العلمية وزيادة الألف والنون", "العلمية والعجمة", "الوصفية وزيادة الألف والنون"],
+            correct: 1,
+            explanation: "كلمة (عثمان) ممنوعة من الصرف لعلتين: أنها علم، ومختومة بألف ونون زائدتين."
+        },
+        {
+            question: "٥. أيُّ الأسماء الآتية مصروفٌ (يُنوَّن) ولا يُمنع من الصرف؟",
+            options: ["يوسف", "نوح", "يعقوب", "إسماعيل"],
+            correct: 1,
+            explanation: "كلمة (نوح) اسم أعجمي ثلاثي ساكن الوسط، ولذلك يُصرف ويُنوّن (نوحٌ، نوحاً، نوحٍ)."
+        },
+        {
+            question: "٦. ما الإعراب الصحيح لكلمة (صحراء) في قوله تعالى: ﴿وَلَا تَقْرَبُوا...﴾ مثال: (سرتُ في صحراءَ شاسعةٍ)؟",
+            options: ["اسم مجرور وعلامة جره الكسرة", "اسم مجرور وعلامة جره الفتحة نيابة عن الكسرة", "مضاف إليه مجرور بالفتحة", "نعت مجرور بالكسرة"],
+            correct: 1,
+            explanation: "كلمة (صحراء) اسم مجرور بحرف الجر (في) وعلامة جره الفتحة؛ لأنها اسم ممدود مختوم بألف التأنيث الممدودة."
+        },
+        {
+            question: "٧. كلمة (عطشان) ممنوعة من الصرف لأنها:",
+            options: ["علم مختوم بألف ونون", "صفة على وزن فَعْلان ومؤنثها فَعْلى", "صفة على وزن أَفْعَل", "صيغة منتهى الجموع"],
+            correct: 1,
+            explanation: "تُمنع الصفة التي على وزن (فَعْلان) من الصرف إذا كان مؤنثها على وزن (فَعْلى) مثل: عطشان وعطشى."
+        },
+        {
+            question: "٨. ما سبب منع كلمة (بعلبك) من الصرف؟",
+            options: ["العلمية والتأنيث", "العلمية والتركيب المزجي", "العلمية والعدل", "العلمية والعجمة"],
+            correct: 1,
+            explanation: "كلمة (بعلبك) علم مركب تركيباً مزجياً غير مختوم بـ (وَيْه)، لذا تُمنع من الصرف."
+        },
+        {
+            question: "٩. ضبط الكلمة التي تحتها خط في جملة: (استعنتُ بمراجعَ قيمةٍ) هو:",
+            options: ["بمراجعِ", "بمراجعَ", "بمراجعٍ", "بمراجعُ"],
+            correct: 1,
+            explanation: "كلمة (مراجع) صيغة منتهى الجموع، وجاءت نكرة غير مضافة، فتُجرّ بالفتحة نيابة عن الكسرة (بمراجعَ)."
+        },
+        {
+            question: "١٠. أيُّ الكلمات الآتية ممنوعة من الصرف لأنها صفة معدولة (على وزن فُعَل)؟",
+            options: ["أُخَر", "عُمَر", "زُحَل", "مُضَر"],
+            correct: 0,
