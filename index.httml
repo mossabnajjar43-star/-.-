@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تدريبات تفاعلية - درس البدل</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        body { font-family: 'Tajawal', sans-serif; background: linear-gradient(135deg, #134e5e, #71b280); min-height: 100vh; display: flex; justify-content: center; align-items: center; margin: 0; padding: 20px; }
+        .box { background: #fff; border-radius: 18px; padding: 30px; max-width: 650px; width: 100%; box-shadow: 0 15px 35px rgba(0,0,0,0.25); }
+        h1 { color: #134e5e; text-align: center; margin-bottom: 5px; }
+        .sub { text-align: center; color: #666; margin-bottom: 25px; }
+        .q { font-size: 20px; font-weight: 700; margin-bottom: 18px; color: #1e293b; }
+        .opt { display: block; width: 100%; text-align: right; padding: 14px; margin-bottom: 10px; border: 2px solid #cbd5e1; border-radius: 10px; background: #f8fafc; font-size: 17px; cursor: pointer; font-family: inherit; transition: 0.2s; }
+        .opt:hover:not(:disabled) { border-color: #134e5e; background: #f0fdf4; }
+        .correct { background: #dcfce7 !important; border-color: #16a34a !important; color: #14532d; font-weight: bold; }
+        .wrong { background: #fee2e2 !important; border-color: #dc2626 !important; color: #7f1d1d; }
+        .exp { background: #f0fdf4; border-right: 4px solid #16a34a; padding: 12px; border-radius: 8px; margin-top: 15px; display: none; color: #14532d; }
+        .btn { background: #134e5e; color: #fff; border: none; padding: 12px 25px; border-radius: 8px; font-size: 16px; cursor: pointer; font-family: inherit; margin-top: 20px; float: left; }
+        .btn:disabled { background: #ccc; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h1>تدريبات تفاعلية في النحو</h1>
+    <p class="sub">درس: البدل وأنواعه | إعداد: أ. مصعب النجار</p>
+    <div id="quiz">
+        <div class="q" id="q-text"></div>
+        <div id="opts"></div>
+        <div class="exp" id="exp"></div>
+        <button class="btn" id="next" onclick="nextQ()" disabled>السؤال التالي ⬅</button>
+        <div style="clear:both;"></div>
+    </div>
+    <div id="res" style="display:none; text-align:center;">
+        <h2 style="color:#134e5e;">انتهى التدريب!</h2>
+        <p id="score" style="font-size:24px; font-weight:800;"></p>
+        <button class="btn" style="float:none;" onclick="location.reload()">إعادة التدريب</button>
+    </div>
+</div>
+<script>
+    const data = [
+        { q: "١. ما نوع البدل في جملة: (حكم الخليفةُ عمرُ بالعدل)؟", o: ["بدل مطابق (كل من كل)", "بدل بعض من كل", "بدل اشتمال", "بدل مباين"], c: 0, e: "الاسم الواقع بعد اللقب أو الوظيفة يُعرب بدلاً مطابقاً." },
+        { q: "٢. ما نوع البدل في: (قرأتُ الكتابَ نصفَهُ)؟", o: ["بدل مطابق", "بدل بعض من كل", "بدل اشتمال", "تمييز"], c: 1, e: "النصف جزء مادي حقيقي من الكتاب، لذا هو بدل بعض من كل." },
+        { q: "٣. ما نوع البدل في: (أعجبني الطالبُ خلقُهُ)؟", o: ["بدل مطابق", "بدل بعض من كل", "بدل اشتمال", "حال"], c: 2, e: "الخلق صفة معنوية يشتمل عليها الطالب وليس جزءاً مادياً، لذا هو بدل اشتمال." },
+        { q: "٤. الضبط الصحيح للبدل في: (سلمتُ على المهندسِ .....) هو:", o: ["خالدٌ", "خالداً", "خالدٍ", "خالدُ"], c: 2, e: "البدل يتبع المبدل منه (المهندسِ) في الإعراب، فيكون مجروراً بالكسرة (خالدٍ)." },
+        { q: "٥. أيُّ الجمل الآتية تحوي بدلاً مطابقاً؟", o: ["هذا الطالبُ مجتهدٌ", "أكلتُ التفاحةَ ثلثَها", "نفعني المعلمُ علمُهُ", "سرتُ الطريقَ نصفَهُ"], c: 0, e: "الاسم المعرّف بـ (ال) بعد اسم الإشارة يُعرب بدلاً مطابقاً." }
+    ];
+    let i = 0, s = 0;
+    function load() {
+        document.getElementById("q-text").innerText = data[i].q;
+        const d = document.getElementById("opts"); d.innerHTML = "";
+        data[i].o.forEach((t, idx) => {
+            const b = document.createElement("button"); b.className = "opt"; b.innerText = t;
+            b.onclick = () => check(idx, b); d.appendChild(b);
+        });
+        document.getElementById("exp").style.display = "none";
+        document.getElementById("next").disabled = true;
+    }
+    function check(idx, b) {
+        document.querySelectorAll(".opt").forEach(x => x.disabled = true);
+        if (idx === data[i].c) { b.classList.add("correct"); s++; }
+        else { b.classList.add("wrong"); document.querySelectorAll(".opt")[data[i].c].classList.add("correct"); }
+        document.getElementById("exp").innerText = "💡 التعليل: " + data[i].e;
+        document.getElementById("exp").style.display = "block";
+        document.getElementById("next").disabled = false;
+    }
+    function nextQ() {
+        i++;
+        if (i < data.length) load();
+        else { document.getElementById("quiz").style.display = "none"; document.getElementById("res").style.display = "block"; document.getElementById("score").innerText = `نتيجتك: ${s} من ${data.length}`; }
+    }
+    load();
+</script>
+</body>
+</html>
